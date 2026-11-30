@@ -31,10 +31,30 @@ const nextConfig: NextConfig = {
         destination: 'https://tendercrafthq.com/:path*',
         permanent: true,
       },
-      // Old URL Google still requests (404 in Search Console)
+      // Old /printables URLs Google still requests (404 in Search Console)
       {
         source: '/printables/bedtime-routine-cards',
         destination: '/apps/visual-schedule-board/bedtime-routine-pictures',
+        permanent: true,
+      },
+      {
+        source: '/printables/morning-routine-cards',
+        destination: '/apps/visual-schedule-board/printable-morning-routine-chart',
+        permanent: true,
+      },
+      {
+        source: '/printables/first-then-board',
+        destination: '/apps/visual-schedule-board/first-then-board-guide',
+        permanent: true,
+      },
+      {
+        source: '/printables/downloads/:file*',
+        destination: '/apps/visual-schedule-board/first-then-board-guide',
+        permanent: true,
+      },
+      {
+        source: '/printables/:path*',
+        destination: '/apps/visual-schedule-board',
         permanent: true,
       },
     ];
