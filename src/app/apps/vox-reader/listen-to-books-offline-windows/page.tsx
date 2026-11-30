@@ -7,7 +7,7 @@ import { ChevronRight, ArrowUpRight, Cpu } from 'lucide-react';
 const baseUrl = getSiteUrl();
 const pageUrl = `${baseUrl}/apps/vox-reader/listen-to-books-offline-windows`;
 const description =
-  'Read EPUB and TXT books aloud offline on Windows with local English voices. Vox Reader Pro adds text-based PDF and DOCX import through a one-time upgrade.';
+  'Read EPUB, TXT and text-based PDF books aloud offline on Windows with local English voices. Vox Reader Pro adds DOCX import and unlimited listening.';
 
 export const metadata: Metadata = {
   title: { absolute: 'Listen to EPUB and PDF Books Offline on Windows' },
@@ -68,12 +68,17 @@ export default function ListenToBooksOfflineGuide() {
           How to Listen to EPUB & PDF Books Offline on Windows
         </h1>
         <p className="text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
-          Listen to DRM-free EPUB and TXT books using English voices generated on your PC. Vox Reader reads aloud offline after installation; Pro adds text-based PDF and Word import.
+          Listen to DRM-free EPUB, TXT and text-based PDF books using English voices generated on your PC. Vox Reader reads aloud offline after installation; Pro adds Word import and unlimited listening.
         </p>
       </header>
 
       {/* Content Body */}
       <div className="space-y-10 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
+        <section className="space-y-4">
+          <h2 className="text-2xl font-bold">Try your first page</h2>
+          <p><a className="underline" href="/vox-reader/sample-book.txt" download>Download a short sample book</a>, import the text file into Vox Reader, and press play. Change the speed while the first paragraph plays. Pause in the second paragraph, then reopen the book to return to your place.</p>
+        </section>
+
         <section className="space-y-4">
           <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
             Choose a Reader for Your Documents and Connection

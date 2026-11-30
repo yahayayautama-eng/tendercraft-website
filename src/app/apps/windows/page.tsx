@@ -38,13 +38,16 @@ export default function WindowsAppsPage() {
     '@graph': [
       ...WINDOWS_APPS.map((app) => ({
         '@type': 'SoftwareApplication',
+        '@id': `${baseUrl}/apps/${app.id}#software`,
         name: app.name,
         alternateName: app.fullName,
         applicationCategory: app.category,
         operatingSystem: app.operatingSystem,
         description: app.summary,
-        url: app.storeUrl,
-        publisher: { '@type': 'Organization', name: 'Tendercraft', url: baseUrl },
+        url: `${baseUrl}/apps/${app.id}`,
+        sameAs: app.storeUrl,
+        installUrl: app.storeUrl,
+        publisher: { '@id': `${baseUrl}/#organization` },
         featureList: app.features.map(([title, desc]) => `${title}: ${desc}`),
       })),
       {

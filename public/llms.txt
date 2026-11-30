@@ -24,7 +24,10 @@
 ## Huawei Phone Apps (Huawei AppGallery)
 
 - [Dominoes Classic](https://tendercrafthq.com/apps/dominoes-classic): Offline dominoes game for Huawei phones by Tendercraft. Three classic modes: Draw, Block and All Fives. Play 1 to 3 bots at Easy, Medium or Hard; bots follow the same rules and never see your tiles. All four tables included (Wooden, Chinese, Modern Dark, African Pattern), with coins and win streaks. Large tiles, large text and high-contrast options; drag or tap to play; resume any match. Works fully offline. One-time paid download (US$2.99 base price, converted by region), no ads, no in-app purchases. Available on [Huawei AppGallery](https://appgallery.huawei.com/app/C119880809).
-- Vox Reader for Huawei phones: Offline English text-to-speech reader for Android on Huawei phones. Available on [Huawei AppGallery](https://appgallery.huawei.com/app/C119694355). The Windows edition is described above.
+- [Vox Reader for Huawei](https://tendercrafthq.com/apps/vox-reader/huawei) / [AppGallery](https://appgallery.huawei.com/app/C119694355): Offline on-device text-to-speech from imported DRM-free EPUB, TXT, text-based PDF and DOCX files. One hour of listening per local day free; optional one-time Huawei Pro removes the listening limit. No login for free reading. Purchase and restore require connectivity, HMS Core and a supported HUAWEI ID; Huawei displays current regional prices. Separate from the Windows edition and its Microsoft Store licence. About 227 MB with bundled voices. No MP3 export or audiobook catalogue. Complex PDF layouts and DRM are limitations.
+- [Read EPUB aloud offline on Huawei](https://tendercrafthq.com/apps/vox-reader/huawei/read-epub-aloud-offline): Import, first playback, offline check and saved reading progress.
+- [Read PDF aloud on Huawei](https://tendercrafthq.com/apps/vox-reader/huawei/read-pdf-aloud): Text layers, scanned PDFs, OCR and reading-order limitations.
+- [Huawei Pro sign-in and restore](https://tendercrafthq.com/apps/vox-reader/huawei/huawei-id-pro-restore): Visible HUAWEI ID entry, HMS Core requirements, same-account restoration and offline ownership.
 
 ## Recipe Box guides
 

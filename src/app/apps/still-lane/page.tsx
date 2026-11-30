@@ -51,7 +51,7 @@ const faqs = [
   {
     question: 'What is the pricing model?',
     answer:
-      'Still-Lane offers a 15-day free trial through Microsoft Store, followed by an optional one-time purchase with no subscription. Check the Store for the current price in your region.',
+      'Still-Lane offers a 15-day free trial through Microsoft Store, followed by a one-time purchase ($4.99 in the US Store) with no subscription. Check the Store for the current price in your region.',
   },
   {
     question: 'Can I export or delete my usage data anytime?',
@@ -66,18 +66,21 @@ export default function StillLanePage() {
     '@graph': [
       {
         '@type': 'SoftwareApplication',
+        '@id': `${pageUrl}#software`,
         name: 'Still-Lane',
         alternateName: 'Still-Lane – Screen Time, App Usage Tracker & Gentle Focus Limits',
         applicationCategory: 'ProductivityApplication',
         operatingSystem: 'Windows 10, Windows 11',
         description,
-        url: 'https://apps.microsoft.com/detail/9NP26W128KX9',
+        url: pageUrl,
+        sameAs: 'https://apps.microsoft.com/detail/9NP26W128KX9',
+        installUrl: 'https://apps.microsoft.com/detail/9NP26W128KX9',
         image: `${baseUrl}/still-lane/icon.png`,
         screenshot: ogImageUrl,
-        publisher: { '@type': 'Organization', name: 'Tendercraft', url: baseUrl },
+        publisher: { '@id': `${baseUrl}/#organization` },
         offers: {
           '@type': 'Offer',
-          price: '14.99',
+          price: '4.99',
           priceCurrency: 'USD',
           description: 'One-time purchase; regional price shown in Microsoft Store',
         },
@@ -108,10 +111,11 @@ export default function StillLanePage() {
       {
         '@type': 'VideoObject',
         name: 'Still-Lane — Private Windows Screen Time Tracker Demonstration',
-        description: 'See 100% local SQLite screen time tracking, daily timeline insights, and gentle overridable budgets.',
+        description: 'See a sample week of Windows app usage, a breakdown for one app and the focus timer.',
         thumbnailUrl: `${baseUrl}/still-lane/screenshot.png`,
-        uploadDate: '2026-10-24T00:00:00Z',
-        contentUrl: `${baseUrl}/still-lane/preview.mp4`,
+        uploadDate: '2026-11-15T20:24:16+00:00',
+        duration: 'PT24S',
+        contentUrl: `${baseUrl}/still-lane/windows-demo.mp4`,
       },
     ],
   };
@@ -156,7 +160,7 @@ export default function StillLanePage() {
               Still-Lane — Screen Time & Focus Tracker for Windows
             </h1>
             <p className="text-lg text-zinc-600 dark:text-zinc-300 max-w-2xl font-medium">
-              See where your computer time goes, protect deep focus, and set gentle daily limits without corporate tracking.
+              See which Windows apps took up your day. Review active and idle time, then set a reminder you can snooze. Your reports stay on your PC.
             </p>
           </div>
         </div>
@@ -164,7 +168,7 @@ export default function StillLanePage() {
         {/* CTA Buttons */}
         <div className="flex flex-wrap items-center gap-4 pt-2">
           <a
-            href="https://apps.microsoft.com/detail/9NP26W128KX9"
+            href="https://apps.microsoft.com/detail/9NP26W128KX9?cid=stilllane_web_demo"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
@@ -173,7 +177,7 @@ export default function StillLanePage() {
             <ArrowUpRight className="w-4 h-4" />
           </a>
           <span className="text-xs text-zinc-500 dark:text-zinc-400">
-            One-time purchase · $14.99 one-time purchase (no subscriptions)
+            US Store currently lists $4.99. Check the Store for local pricing.
           </span>
         </div>
 
@@ -219,7 +223,7 @@ export default function StillLanePage() {
             Watch Still-Lane in Action
           </h2>
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
-            See 100% local SQLite screen time tracking, daily timeline insights, and gentle overridable budgets.
+            See a sample week of Windows app usage, a breakdown for one app and the focus timer.
           </p>
         </div>
         <div className="rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-md bg-zinc-950">
@@ -231,7 +235,7 @@ export default function StillLanePage() {
             playsInline
             aria-label="Still-Lane private screen time tracker demonstration"
           >
-            <source src="/still-lane/preview.mp4" type="video/mp4" />
+            <source src="/still-lane/windows-demo.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
         </div>
@@ -402,7 +406,7 @@ export default function StillLanePage() {
         </p>
         <div className="pt-2">
           <a
-            href="https://apps.microsoft.com/detail/9NP26W128KX9"
+            href="https://apps.microsoft.com/detail/9NP26W128KX9?cid=stilllane_web_demo"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm bg-white hover:bg-zinc-100 text-violet-700 shadow-md transition-colors"

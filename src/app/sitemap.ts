@@ -6,6 +6,10 @@ import { largePrintCrosswords } from '@/lib/large-print-crosswords';
 import { visualScheduleBoard } from '@/lib/visual-schedule-board';
 import { recipeBox, recipeBoxGuides } from '@/lib/recipe-box';
 import { dominoesClassic } from '@/lib/dominoes-classic';
+import { voxHuawei, voxHuaweiGuides } from '@/lib/vox-huawei';
+
+// Last content change to the Windows app pages, guides and comparisons. Update when their copy changes.
+const windowsUpdated = new Date('2026-11-11T00:00:00Z');
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getSiteUrl();
@@ -13,7 +17,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = allProjects.filter((p) => p.published);
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    ...windowsComparisons.map(c => ({ url: `${baseUrl}${c.path}`, lastModified: new Date('2026-10-30T00:00:00Z'), changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ...[voxHuawei.path, ...voxHuaweiGuides.map(g => `${voxHuawei.path}/${g.slug}`)].map(path => ({ url: `${baseUrl}${path}`, lastModified: new Date(`${voxHuawei.updatedAt}T00:00:00Z`), changeFrequency: 'monthly' as const, priority: path === voxHuawei.path ? 0.8 : 0.6 })),
+    ...windowsComparisons.map(c => ({ url: `${baseUrl}${c.path}`, lastModified: windowsUpdated, changeFrequency: 'monthly' as const, priority: 0.7 })),
     {
       url: `${baseUrl}${largePrintCrosswords.path}`,
       lastModified: new Date(`${largePrintCrosswords.updatedAt}T00:00:00Z`),
@@ -76,43 +81,43 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/apps/windows`,
-      lastModified: new Date('2026-10-25T00:00:00Z'),
+      lastModified: windowsUpdated,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/apps/vox-reader`,
-      lastModified: new Date('2026-10-25T00:00:00Z'),
+      lastModified: new Date('2026-11-15T00:00:00Z'),
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/apps/vox-reader/listen-to-books-offline-windows`,
-      lastModified: new Date('2026-10-25T00:00:00Z'),
+      lastModified: new Date('2026-11-15T00:00:00Z'),
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/apps/cropmark`,
-      lastModified: new Date('2026-10-25T00:00:00Z'),
+      lastModified: windowsUpdated,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/apps/cropmark/how-to-permanently-redact-screenshots`,
-      lastModified: new Date('2026-10-25T00:00:00Z'),
+      lastModified: windowsUpdated,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/apps/still-lane`,
-      lastModified: new Date('2026-10-25T00:00:00Z'),
+      lastModified: new Date('2026-11-15T00:00:00Z'),
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/apps/still-lane/private-screen-time-tracking-guide`,
-      lastModified: new Date('2026-10-25T00:00:00Z'),
+      lastModified: new Date('2026-11-15T00:00:00Z'),
       changeFrequency: 'monthly',
       priority: 0.7,
     },

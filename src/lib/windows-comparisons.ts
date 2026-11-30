@@ -19,12 +19,12 @@ export const windowsComparisons: WindowsComparison[] = [
     ],
     rows: [
       { label: 'Access model', cells: ['Free tier; optional one-time Pro upgrade through Microsoft Store.', 'Free and subscription Premium plans; check current terms.', 'Freeware; check the licence for your intended use.'] },
-      { label: 'Documents', cells: ['Free: DRM-free EPUB, TXT and pasted text. Pro: text-based PDF and DOCX.', 'Text-to-speech and Scan & Listen options are advertised; confirm format support in your chosen app.', 'Supports EPUB, PDF, DOCX and many other text formats.'] },
+      { label: 'Documents', cells: ['Free: DRM-free EPUB, TXT, text-based PDF and pasted text. Pro: DOCX.', 'Text-to-speech and Scan & Listen options are advertised; confirm format support in your chosen app.', 'Supports EPUB, PDF, DOCX and many other text formats.'] },
       { label: 'Offline listening', cells: ['Speech runs on the PC after installation. Store purchase and licence refresh need internet.', 'Confirm offline availability for the specific app, voice and plan before buying.', 'Uses speech voices installed on the computer; voice capabilities depend on the selected engine.'] },
       { label: 'Main tradeoff', cells: ['English only, Windows 10 (19041+) or 11, x64. About 460 MB to download; Free includes 3 hours a week and 3 voices.', 'Premium advertises multiple languages, integrations and voice features beyond book reading.', 'A broad document-to-speech utility; available voices and setup depend on your PC.'] },
     ],
     sections: [
-      { title: 'Start with a book you already know', text: 'Import a short, DRM-free EPUB or TXT file and listen before paying. In Vox Reader, the Free allowance is three listening hours each week. Pro removes the limit, adds all 11 bundled voices and unlocks PDF/DOCX import. Scanned image-only PDFs need text recognition elsewhere first. Speech speed and responsiveness depend on your processor.' },
+      { title: 'Start with a book you already know', text: 'Import a short, DRM-free EPUB, TXT or text-based PDF file and listen before paying. In Vox Reader, the Free allowance is three listening hours each week. Pro removes the limit, adds all 11 bundled voices and unlocks DOCX import. Scanned image-only PDFs need text recognition elsewhere first. Speech speed and responsiveness depend on your processor.' },
       { title: 'Choose for your actual reading routine', text: 'Choose Vox Reader when local English speech, saved reading positions and a one-time upgrade fit a Windows-only routine. Try Balabolka if you want a freeware tool and already like a voice installed on your PC. Compare Speechify if phone, browser and additional language options matter more. Test offline playback with the connection disabled rather than assuming every voice works offline.' },
     ],
   },
@@ -33,7 +33,7 @@ export const windowsComparisons: WindowsComparison[] = [
     path: '/apps/cropmark/snagit-alternative-without-subscription',
     title: 'A Snagit alternative without a subscription: Cropmark and ShareX',
     description: 'Compare Cropmark, ShareX and Snagit for screenshot markup, export, screen recording and purchase model on Windows.',
-    intro: 'If you mainly capture screenshots, add numbered steps and redact details before sharing, Cropmark has a Free tier and optional one-time Pro access. ShareX is a free, open-source choice with a broader capture and automation toolkit. Current Snagit releases use annual subscriptions and include capabilities beyond still-image markup.',
+    intro: 'If you mainly capture screenshots, add numbered steps and redact details before sharing, Cropmark has a Free tier and optional one-time or yearly Pro access. ShareX is a free, open-source choice with a broader capture and automation toolkit. Current Snagit releases use annual subscriptions and include capabilities beyond still-image markup.',
     columns: [
       { name: 'Cropmark', url: '/apps/cropmark' },
       { name: 'ShareX', url: 'https://getsharex.com/' },
@@ -62,7 +62,7 @@ export const windowsComparisons: WindowsComparison[] = [
       { name: 'ActivityWatch', url: 'https://docs.activitywatch.net/en/latest/watchers.html' },
     ],
     rows: [
-      { label: 'Getting started', cells: ['15-day Microsoft Store trial, then an optional one-time purchase.', 'Vendor offers a free download; check platform-specific terms.', 'Free and open source.'] },
+      { label: 'Getting started', cells: ['15-day Microsoft Store trial, then a one-time purchase ($4.99 in the US Store).', 'Vendor offers a free download; check platform-specific terms.', 'Free and open source.'] },
       { label: 'Recorded detail', cells: ['Foreground app duration with active and idle time. Browser time counts as one app.', 'Vendor advertises app and website usage reports across devices.', 'Window watcher records app and window title; an optional browser extension adds tab information.'] },
       { label: 'Limits and focus', cells: ['Daily budgets and focus sessions provide reminders; they never block or close apps.', 'Vendor advertises scheduled blocks and app/site limits; confirm support on your device.', 'Primarily an activity recorder and reporting tool; check available integrations for other workflows.'] },
       { label: 'Data choice', cells: ['Records stay on the PC. No window titles, websites, keystrokes or screenshots are recorded.', 'Read the current privacy policy and cross-device settings for your setup.', 'Core tracking data stays local; choose and configure watchers for the detail you want.'] },

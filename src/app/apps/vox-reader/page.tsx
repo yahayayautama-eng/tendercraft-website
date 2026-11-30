@@ -10,7 +10,7 @@ const baseUrl = getSiteUrl();
 const pageUrl = `${baseUrl}/apps/vox-reader`;
 const ogImageUrl = `${baseUrl}/vox-reader/screenshot.png`;
 const description =
-  'Read EPUB and TXT aloud offline on Windows. Vox Reader Pro adds PDF and Word import, unlimited listening, and more English voices with a one-time purchase.';
+  'Read EPUB, TXT and PDF aloud offline on Windows. Vox Reader Pro adds Word import, unlimited listening, and more English voices with a one-time purchase.';
 
 export const metadata: Metadata = {
   title: { absolute: 'Vox Reader: Offline Text to Speech for Windows' },
@@ -34,6 +34,11 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
+    question: 'Can I use Vox Reader like an audiobook reader?',
+    answer:
+      'Yes. Import a DRM-free EPUB, TXT or text-based PDF book and Vox Reader reads it aloud in an audiobook-like listening experience, with sentence highlighting, adjustable speed, bookmarks, saved positions and a sleep timer. Pro also reads Word (DOCX) documents. Speech is generated on your PC and your books stay there. It reads the text of your books rather than playing prerecorded audiobook files.',
+  },
+  {
     question: 'Does Vox Reader work completely without an internet connection?',
     answer:
       'Yes. English speech is generated locally on your PC’s CPU using packaged voice models. Reading aloud works offline after installation. Buying or refreshing Pro requires internet access and a Microsoft Store account. Performance depends on your PC; higher playback speeds may pause while more speech is generated.',
@@ -41,7 +46,7 @@ const faqs = [
   {
     question: 'How does the free tier work?',
     answer:
-      'Vox Reader provides a generous free tier that gives you 3 hours of natural neural voice playback every single week, resetting automatically every Monday. You can read, search, bookmark, and organize your entire EPUB and TXT library without ever paying. The optional Pro upgrade ($18.99 one-time) unlocks permanent unlimited listening, all 11 English voices, custom pronunciations, and PDF/DOCX import.',
+      'Vox Reader provides a generous free tier that gives you 3 hours of natural neural voice playback every single week, resetting automatically every Monday. You can import, read, search, bookmark, and organize EPUB, TXT and text-based PDF books without ever paying. The optional Pro upgrade ($18.99 one-time in the US Store) unlocks permanent unlimited listening, all 11 English voices, custom pronunciations, and Word (DOCX) import.',
   },
   {
     question: 'Is there a recurring monthly or yearly subscription?',
@@ -56,7 +61,7 @@ const faqs = [
   {
     question: 'What document formats can I listen to?',
     answer:
-      'The free tier supports DRM-free EPUB ebooks, plain text files (.txt), and text pasted directly from the clipboard. The Pro tier adds support for text-based PDF documents and Microsoft Word (.docx) files.',
+      'The free tier supports DRM-free EPUB ebooks, plain text files (.txt), text-based PDF documents, and text pasted directly from the clipboard, within three listening hours a week. The Pro tier adds Microsoft Word (.docx) files and unlimited listening.',
   },
   {
     question: 'What are the system requirements?',
@@ -71,15 +76,18 @@ export default function VoxReaderPage() {
     '@graph': [
       {
         '@type': 'SoftwareApplication',
+        '@id': `${pageUrl}#software`,
         name: 'Vox Reader',
-        alternateName: 'Vox Reader – Offline Text to Speech & Audiobook Player',
+        alternateName: 'Vox Reader – Offline Book Reader & Text to Speech',
         applicationCategory: 'AudioApplication',
         operatingSystem: 'Windows 10, Windows 11',
         description,
-        url: 'https://apps.microsoft.com/detail/9PCVQB5H684W',
+        url: pageUrl,
+        sameAs: 'https://apps.microsoft.com/detail/9PCVQB5H684W',
+        installUrl: 'https://apps.microsoft.com/detail/9PCVQB5H684W',
         image: `${baseUrl}/vox-reader/icon.png`,
         screenshot: ogImageUrl,
-        publisher: { '@type': 'Organization', name: 'Tendercraft', url: baseUrl },
+        publisher: { '@id': `${baseUrl}/#organization` },
         offers: {
           '@type': 'Offer',
           price: '0',
@@ -89,7 +97,7 @@ export default function VoxReaderPage() {
         featureList: [
           'On-device neural speech synthesis',
           'Synchronized real-time sentence tracking',
-          'EPUB, TXT, PDF, and DOCX playback',
+          'DRM-free EPUB, TXT, text-based PDF and pasted text read aloud; DOCX import with Pro',
           'Adjustable playback speed and sleep timer; performance depends on the PC',
           'Zero cloud telemetry and local document storage',
         ],
@@ -113,10 +121,11 @@ export default function VoxReaderPage() {
       {
         '@type': 'VideoObject',
         name: 'Vox Reader — Offline Text-to-Speech Demonstration',
-        description: 'Watch offline neural text-to-speech reading on Windows with synchronized sentence tracking.',
+        description: 'Hear a Classic voice read Jane Austen while you see the library, reader and voice settings.',
         thumbnailUrl: `${baseUrl}/vox-reader/screenshot.png`,
-        uploadDate: '2026-10-24T00:00:00Z',
-        contentUrl: `${baseUrl}/vox-reader/preview.mp4`,
+        uploadDate: '2026-11-15T20:24:16+00:00',
+        duration: 'PT24S',
+        contentUrl: `${baseUrl}/vox-reader/windows-demo.mp4`,
       },
     ],
   };
@@ -161,7 +170,7 @@ export default function VoxReaderPage() {
               Vox Reader — Offline Text to Speech & EPUB Read Aloud
             </h1>
             <p className="text-lg text-zinc-600 dark:text-zinc-300 max-w-2xl font-medium">
-              Listen to books and documents in natural neural voices without sending a single sentence to the cloud.
+              Import an EPUB, TXT or text-based PDF and listen to it like an audiobook. Follow the highlighted sentence and pick up where you left off, all on your PC.
             </p>
           </div>
         </div>
@@ -169,7 +178,7 @@ export default function VoxReaderPage() {
         {/* CTA Buttons */}
         <div className="flex flex-wrap items-center gap-4 pt-2">
           <a
-            href="https://apps.microsoft.com/detail/9PCVQB5H684W"
+            href="https://apps.microsoft.com/detail/9PCVQB5H684W?cid=voxreader_web_demo"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
@@ -201,6 +210,10 @@ export default function VoxReaderPage() {
         </div>
       </header>
 
+      <aside className="rounded-2xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/40 p-5 text-sm">
+        Using a Huawei Android phone? <Link href="/apps/vox-reader/huawei" className="font-semibold underline underline-offset-4">See Vox Reader for Huawei on AppGallery</Link>. The Huawei edition has one hour of listening free daily and a separate optional Pro purchase.
+      </aside>
+
       {/* App Screenshot */}
       <section className="space-y-3">
         <div className="rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-md bg-zinc-950">
@@ -224,7 +237,7 @@ export default function VoxReaderPage() {
             Watch Vox Reader in Action
           </h2>
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
-            See synchronized sentence tracking and neural voice playback in a real reading session.
+            Hear a Classic voice read Jane Austen while you see the library, reader and voice settings.
           </p>
         </div>
         <div className="rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-md bg-zinc-950">
@@ -236,7 +249,8 @@ export default function VoxReaderPage() {
             playsInline
             aria-label="Vox Reader offline neural text-to-speech demonstration"
           >
-            <source src="/vox-reader/preview.mp4" type="video/mp4" />
+            <source src="/vox-reader/windows-demo.mp4" type="video/mp4" />
+            <track kind="captions" src="/vox-reader/windows-demo.vtt" srcLang="en" label="English" />
             Your browser does not support the video tag.
           </video>
         </div>
@@ -293,7 +307,7 @@ export default function VoxReaderPage() {
             <BookOpen className="w-5 h-5 text-blue-600 dark:text-blue-400" />
             <h3 className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm">Format Freedom</h3>
             <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Import DRM-free EPUB ebooks and TXT files free. Pro unlocks text-based PDF documents and Microsoft Word (.docx) files.
+              Import DRM-free EPUB ebooks, TXT files and text-based PDF documents free. Pro unlocks Microsoft Word (.docx) files.
             </p>
           </div>
           <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 space-y-2.5">
@@ -333,7 +347,7 @@ export default function VoxReaderPage() {
               <tr><th scope="row" className="p-4 font-medium">TXT, DRM-free EPUB, and pasted text</th><td className="p-4">Included</td><td className="p-4">Included</td></tr>
               <tr><th scope="row" className="p-4 font-medium">Listening allowance</th><td className="p-4">3 hours each week, resetting Monday</td><td className="p-4">Unlimited</td></tr>
               <tr><th scope="row" className="p-4 font-medium">English voices</th><td className="p-4">3</td><td className="p-4">11</td></tr>
-              <tr><th scope="row" className="p-4 font-medium">Text-based PDF and Word (DOCX) import</th><td className="p-4">Requires Pro</td><td className="p-4">Included</td></tr>
+              <tr><th scope="row" className="p-4 font-medium">Text-based PDF import</th><td className="p-4">Included</td><td className="p-4">Included</td></tr><tr><th scope="row" className="p-4 font-medium">Word (DOCX) import</th><td className="p-4">Requires Pro</td><td className="p-4">Included</td></tr>
               <tr><th scope="row" className="p-4 font-medium">Custom pronunciations</th><td className="p-4">Requires Pro</td><td className="p-4">Included</td></tr>
               <tr><th scope="row" className="p-4 font-medium">Search, bookmarks, and local backup</th><td className="p-4">Included</td><td className="p-4">Included</td></tr>
             </tbody>
@@ -410,7 +424,7 @@ export default function VoxReaderPage() {
         </p>
         <div className="pt-2">
           <a
-            href="https://apps.microsoft.com/detail/9PCVQB5H684W"
+            href="https://apps.microsoft.com/detail/9PCVQB5H684W?cid=voxreader_web_demo"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm bg-white hover:bg-zinc-100 text-blue-700 shadow-md transition-colors"

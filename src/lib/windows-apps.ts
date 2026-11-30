@@ -21,10 +21,10 @@ export const WINDOWS_APPS: WindowsApp[] = [
   {
     id: 'vox-reader',
     name: 'Vox Reader',
-    fullName: 'Vox Reader – Offline Text to Speech & Audiobook Player',
-    tagline: 'Listen to EPUB, PDF, TXT and Word documents in natural neural voices offline on Windows.',
+    fullName: 'Vox Reader – Offline Book Reader & Text to Speech',
+    tagline: 'Listen to EPUB, TXT and text-based PDF books offline on Windows; Pro adds Word import and unlimited listening.',
     summary:
-      'Vox Reader turns the books and documents you already own into natural-sounding speech without sending any text to remote servers. Runs lightweight neural models completely offline.',
+      'Vox Reader turns imported books into an audiobook-like listening experience using natural-sounding speech generated on your PC. Read DRM-free EPUB, TXT and text-based PDF books free within the weekly listening hours; Pro adds Word import and unlimited listening. Your books stay on your PC.',
     category: 'AudioApplication',
     operatingSystem: 'Windows 10, Windows 11',
     storeId: '9PCVQB5H684W',
@@ -35,7 +35,7 @@ export const WINDOWS_APPS: WindowsApp[] = [
     features: [
       ['On-Device Neural Synthesis', 'English voices generated on your CPU. Performance depends on your PC; higher speeds can pause while speech is generated.'],
       ['Synchronized Sentence Highlighting', 'Follow along as words and sentences illuminate in real time.'],
-      ['Format Freedom', 'Read EPUB and TXT files free, with PDF and Microsoft Word (.docx) support in Pro.'],
+      ['Format Freedom', 'Read EPUB, TXT and text-based PDF files free, with Microsoft Word (.docx) support in Pro.'],
       ['Speed & Navigation Controls', 'Adjust playback speed, set sleep timers, and jump chapters. Higher speeds depend on your CPU’s speech-generation performance.'],
       ['Offline Reading, Local Library', 'Zero accounts, zero analytics, zero document uploads. Everything stays on your PC.'],
     ],
@@ -50,7 +50,7 @@ export const WINDOWS_APPS: WindowsApp[] = [
       },
       {
         question: 'What document formats are supported?',
-        answer: 'EPUB, plain text (.txt), and pasted clipboard articles are supported in the free version. Pro unlocks text-based PDF documents and Microsoft Word (.docx) files.',
+        answer: 'EPUB, plain text (.txt), text-based PDF documents and pasted clipboard articles are supported in the free version, within its three listening hours a week. Pro unlocks Microsoft Word (.docx) files and unlimited listening.',
       },
     ],
     privacyUrl: '/vox-reader/privacy.html',
@@ -103,7 +103,7 @@ export const WINDOWS_APPS: WindowsApp[] = [
     operatingSystem: 'Windows 10, Windows 11',
     storeId: '9NP26W128KX9',
     storeUrl: 'https://apps.microsoft.com/detail/9NP26W128KX9',
-    pricingLabel: '15-day free trial · One-time purchase through Microsoft Store',
+    pricingLabel: '15-day free trial · $4.99 one-time purchase (US Store)',
     iconPath: '/still-lane/icon.png',
     badge: '100% Local SQLite Storage',
     features: [
@@ -124,7 +124,7 @@ export const WINDOWS_APPS: WindowsApp[] = [
       },
       {
         question: 'What is the pricing model?',
-        answer: 'Still-Lane offers a 15-day free trial through Microsoft Store, then an optional one-time purchase with no subscription. Check its Store listing for the current regional price.',
+        answer: 'Still-Lane offers a 15-day free trial through Microsoft Store, then a one-time purchase ($4.99 in the US Store) with no subscription. Check its Store listing for the current regional price.',
       },
     ],
     privacyUrl: '/still-lane/privacy-policy.html',

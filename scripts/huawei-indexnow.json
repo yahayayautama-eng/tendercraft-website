@@ -1,0 +1,10 @@
+{
+  "host": "tendercrafthq.com",
+  "keyFile": "18e4f0a8de244b3ba131e9b2dc64ec5d.txt",
+  "paths": [
+    "/apps/vox-reader/huawei",
+    "/apps/vox-reader/huawei/read-epub-aloud-offline",
+    "/apps/vox-reader/huawei/read-pdf-aloud",
+    "/apps/vox-reader/huawei/huawei-id-pro-restore"
+  ]
+}

@@ -95,11 +95,14 @@ export function AppsBento() {
           </h2>
           <Reveal delay={0.15}>
             <p className="mt-5 text-base sm:text-lg text-zinc-400 max-w-xl">
-              Products we design, build and publish ourselves — native Windows tools and calm, offline-first tablet apps.
+              Products we design, build and publish ourselves — native Windows tools and calm, offline-first phone and tablet apps.
             </p>
           </Reveal>
         </div>
 
+        <div className="mb-6 rounded-2xl border border-mint/20 bg-mint/5 px-6 py-5 text-zinc-300">
+          <p className="text-sm leading-relaxed">On a Huawei phone? <Link href="/apps/vox-reader/huawei" className="font-semibold text-mint underline underline-offset-4">Vox Reader for Huawei</Link> reads your books aloud offline, with one hour free each day.</p>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {APPS.map((app, i) => {
             const hero = i === 0;

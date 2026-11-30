@@ -75,6 +75,11 @@ export default function PrivateScreenTimeTrackingGuide() {
       {/* Content Body */}
       <div className="space-y-10 text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
         <section className="space-y-4">
+          <h2 className="text-2xl font-bold">Read your first activity report</h2>
+          <p>Allow local tracking, then work in two different apps for a few minutes. Return to Still-Lane and open the breakdown for one app. Start a focus session for your next task. After a second day of use, open the weekly view and compare the two days.</p>
+        </section>
+
+        <section className="space-y-4">
           <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
             Choose What Your Tracker Records
           </h2>

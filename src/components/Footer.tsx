@@ -15,8 +15,9 @@ const COLUMNS = [
     ],
   },
   {
-    title: 'Studio & Fire Apps',
+    title: 'Studio & Mobile Apps',
     links: [
+      { href: '/apps/vox-reader/huawei', label: 'Vox Reader for Huawei' },
       { href: '/apps/recipe-box', label: 'Recipe Box' },
       { href: '/apps/visual-schedule-board', label: 'Visual Schedule Board' },
       { href: '/apps/large-print-crosswords', label: 'Crosswords' },

@@ -30,6 +30,7 @@ const geistMono = Geist_Mono({
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${siteUrl}/#organization`,
   name: "Tendercraft",
   legalName: "Tendercraft Technologies Limited",
   foundingDate: "2026-11-11",
