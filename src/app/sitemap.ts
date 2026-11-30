@@ -5,6 +5,7 @@ import { getSiteUrl } from '@/lib/site';
 import { largePrintCrosswords } from '@/lib/large-print-crosswords';
 import { visualScheduleBoard } from '@/lib/visual-schedule-board';
 import { recipeBox, recipeBoxGuides } from '@/lib/recipe-box';
+import { dominoesClassic } from '@/lib/dominoes-classic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getSiteUrl();
@@ -38,6 +39,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
     {
+      url: `${baseUrl}${dominoesClassic.path}`,
+      lastModified: new Date(`${dominoesClassic.updatedAt}T00:00:00Z`),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}${recipeBox.path}`,
       lastModified: new Date(`${recipeBox.updatedAt}T00:00:00Z`),
       changeFrequency: 'monthly',
@@ -63,7 +70,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     {
       url: `${baseUrl}/apps`,
-      lastModified: new Date('2026-11-16T00:00:00Z'),
+      lastModified: new Date('2026-11-30T00:00:00Z'),
       changeFrequency: 'monthly',
       priority: 0.8,
     },

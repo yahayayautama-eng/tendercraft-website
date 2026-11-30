@@ -20,6 +20,7 @@ const COLUMNS = [
       { href: '/apps/recipe-box', label: 'Recipe Box' },
       { href: '/apps/visual-schedule-board', label: 'Visual Schedule Board' },
       { href: '/apps/large-print-crosswords', label: 'Crosswords' },
+      { href: '/apps/dominoes-classic', label: 'Dominoes Classic' },
       { href: '/apps/template-delivery-kit', label: 'Template Delivery Kit' },
       { href: '/work', label: 'Featured Work' },
       { href: '/about', label: 'About' },
