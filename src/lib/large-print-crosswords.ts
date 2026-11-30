@@ -11,10 +11,18 @@ export const largePrintCrosswords = {
   publishedAt: '2026-10-15',
   supportEmail: 'hello@tendercrafthq.com',
   privacyUrl: '/large-print-crosswords/privacy.html',
-  updatedAt: '2026-11-16',
-  /** Version 1.2.0 (submitted 2026-11-11) made the app free with one optional one-time unlock. */
+  updatedAt: '2026-11-30',
+  /** Version 1.2.0 made the app free with one optional one-time unlock.
+   * Version 1.3.1 (live 2026-11-25) set 3 free puzzles per level and added Fire OS 7 tablets. */
   unlockPriceUsd: '2.99',
-  freePerLevel: 10,
+  freePerLevel: 3,
+  /** Fire tablets selected in the Amazon console for version 1.3.1 (Fire OS 7 and 8). */
+  supportedTablets: [
+    'Fire 7 (2019)', 'Fire 7 (2022)',
+    'Fire HD 8 (2018)', 'Fire HD 8 (2020)', 'Fire HD 8 (2022)', 'Fire HD 8 Plus (2022)', 'Fire HD 8 (2024)',
+    'Fire HD 10 (2019)', 'Fire HD 10 (2021)', 'Fire HD 10 Plus (2021)', 'Fire HD 10 (2023)',
+    'Fire Max 11 (2023)',
+  ],
   libraryPuzzles: 120,
   dailyRotationPuzzles: 30,
 } as const;
