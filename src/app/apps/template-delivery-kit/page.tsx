@@ -9,7 +9,7 @@ const pageUrl = `${baseUrl}${path}`;
 const assets = '/apps/template-delivery-kit';
 // Set to the Chrome Web Store listing URL once the extension is published.
 const STORE_URL = '';
-const CHECKOUT_URL = 'https://freighthud.lemonsqueezy.com/checkout/buy/97244259-d5d7-42e0-91bd-dd39078be779';
+const CHECKOUT_URL = 'https://buy.polar.sh/polar_cl_LqkW4yy8gjJVN7ttGTyyoc0LTGg2eCFljntRT3Q9izt';
 const SUPPORT = 'hello@tendercrafthq.com';
 const description =
   'Template Delivery Kit is a Chrome extension for template sellers: branded delivery PDFs for Canva, Google and Notion links, in batches, plus checks that every link still opens for buyers.';
@@ -48,7 +48,7 @@ const faq = [
   { question: 'What does Template Delivery Kit do?', answer: 'It makes the branded PDF your buyers download after they buy a Canva, Google or Notion template, and it checks that each template link still opens for a buyer who is not logged in to your account.' },
   { question: 'Which links does it check?', answer: 'Canva template links, Google Docs, Sheets and Slides links (including /copy links) and Notion pages published on notion.site. Short links such as Bitly can go on a PDF but are shown as "Couldn\'t check".' },
   { question: 'How much does it cost?', answer: 'The free plan makes one PDF at a time with a small "Made with Template Delivery Kit" line. The paid plan is $7 a month or $49 a year and adds batch, link checks for your whole list, and removes that line.' },
-  { question: 'How do I get my licence key?', answer: 'Buy the paid plan through Lemon Squeezy. The licence key is on your receipt; paste it into the Licence box in the extension\'s Brand settings.' },
+  { question: 'How do I get my licence key?', answer: 'Buy the paid plan through Polar. The licence key is on your receipt and in your Polar customer portal; paste it into the Licence box in the extension\'s Brand settings.' },
   { question: 'Does it see my Canva or Google account?', answer: 'No. Link checks are made without your login, which is how a buyer sees the link. Your data stays in your browser.' },
 ];
 
