@@ -37,8 +37,8 @@ const faq = [
   { question: 'Will it work on my Kindle or Fire tablet?', answer: `It runs on these Amazon Fire tablets: ${largePrintCrosswords.supportedTablets.join(', ')}. Kindle e-readers such as Paperwhite are a different device family and cannot run it. If your tablet is not listed, email us with the model. VoiceView compatibility has not been independently verified.` },
   { question: 'Is it available to buy now?', answer: largePrintCrosswords.availability === 'published' ? 'Large Print Crosswords has been published on Amazon Appstore since October 15, 2026. Search for Large Print Crosswords by Tendercraft in the Appstore on your Fire tablet and check the current price and device availability before buying.' : 'The Amazon listing is still being prepared. Email us to ask about launch status or compatibility with your tablet.' },
   { question: 'Is this a printed puzzle book or an app?', answer: 'It is an English-language crossword app by Tendercraft, with compact word grids and on-screen controls. It is not a printed book or a Kindle e-book.' },
-  { question: 'Is it free?', answer: `Yes, it is free to download. The daily puzzles and the first ${largePrintCrosswords.freePerLevel} library puzzles at each level are free. A single one-time purchase (US$${largePrintCrosswords.unlockPriceUsd} in the US) unlocks the whole library. There are no subscriptions or ads.` },
-  { question: 'Does the app have a subscription or cloud sync?', answer: 'No. There is no subscription. Progress is stored locally; there is no account sync or cloud backup. The optional unlock is tied to your Amazon account, so it can be restored on your other Fire tablets.' },
+  { question: 'How much does it cost?', answer: `It is a one-time purchase of US$${largePrintCrosswords.priceUsd} in the US. That includes all 150 puzzles, with no in-app purchases, subscriptions or ads.` },
+  { question: 'Does the app have a subscription or cloud sync?', answer: 'No. There is no subscription. Progress is stored locally; there is no account sync or cloud backup. The app is tied to your Amazon account, so you can install it on your other Fire tablets without paying again.' },
 ];
 
 export default function LargePrintCrosswordsPage() {
@@ -60,7 +60,7 @@ export default function LargePrintCrosswordsPage() {
       publisher: { '@type': 'Organization', name: 'Tendercraft', url: baseUrl },
       featureList: ['150 puzzles: 120 library and 30 in a repeating daily rotation', 'Three text sizes', 'Two colour themes', 'Offline play', 'No timer, ads or account'],
       ...(largePrintCrosswords.amazonUrl ? { installUrl: largePrintCrosswords.amazonUrl, sameAs: largePrintCrosswords.amazonUrl } : {}),
-      ...(isAvailable ? { offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } : {}),
+      ...(isAvailable ? { offers: { '@type': 'Offer', price: largePrintCrosswords.priceUsd, priceCurrency: 'USD' } } : {}),
     },
     publisher: { '@type': 'Organization', name: 'Tendercraft', url: baseUrl },
   };
@@ -119,7 +119,7 @@ export default function LargePrintCrosswordsPage() {
         <section className="pb-16" aria-labelledby="puzzles-heading">
           <div className="rounded-3xl bg-[#30251c] text-white p-8 sm:p-12 grid md:grid-cols-[auto_1fr] gap-6 items-center">
             <p className="text-7xl sm:text-8xl font-black text-[#ffcf74]">150</p>
-            <div><h2 id="puzzles-heading" className="text-2xl sm:text-3xl font-bold">Original compact crosswords included</h2><p className="mt-3 text-lg leading-relaxed text-[#f3e8da]">120 puzzles are in the library. Another 30 appear in a daily rotation that repeats after 30 days. The daily puzzles and the first {largePrintCrosswords.freePerLevel} library puzzles at each level are free; a one-time unlock opens all 150.</p></div>
+            <div><h2 id="puzzles-heading" className="text-2xl sm:text-3xl font-bold">Original compact crosswords included</h2><p className="mt-3 text-lg leading-relaxed text-[#f3e8da]">120 puzzles are in the library. Another 30 appear in a daily rotation that repeats after 30 days. Every puzzle is included in the one-time price, with nothing more to buy.</p></div>
           </div>
         </section>
 
@@ -135,12 +135,12 @@ export default function LargePrintCrosswordsPage() {
         <section className="pb-16" aria-labelledby="facts-heading"><h2 id="facts-heading" className="text-3xl font-bold">App facts at a glance</h2><dl className="mt-6 grid sm:grid-cols-2 gap-5">{[
           ['Developer', 'Tendercraft'], ['Platform', 'Compatible Amazon Fire tablets'],
           ['Puzzles', '150 total: 120 library + 30 in a repeating daily rotation'], ['Language', 'English'],
-          ['Reading options', 'Large, Larger and Largest text; two colour themes'], ['Purchase model', `Free to try; one-time US$${largePrintCrosswords.unlockPriceUsd} unlock for the full library; no subscription`],
+          ['Reading options', 'Large, Larger and Largest text; two colour themes'], ['Purchase model', `One-time US$${largePrintCrosswords.priceUsd} purchase; all puzzles included; no in-app purchases or subscription`],
           ['Internet while playing', 'Not required'], ['Saved progress', 'On your tablet; no account or cloud sync'],
-        ].map(([term, value]) => <div key={term} className="border-b border-[#d8c9b7] dark:border-white/15 pb-4"><dt className="font-bold">{term}</dt><dd className="mt-1">{value}</dd></div>)}</dl><p className="mt-4 text-sm">Product information updated by Tendercraft on October 25, 2026. Store price and compatibility can vary by marketplace and device.</p></section>
+        ].map(([term, value]) => <div key={term} className="border-b border-[#d8c9b7] dark:border-white/15 pb-4"><dt className="font-bold">{term}</dt><dd className="mt-1">{value}</dd></div>)}</dl><p className="mt-4 text-sm">Product information updated by Tendercraft on December 8, 2026. Store price and compatibility can vary by marketplace and device.</p></section>
         <section className="pb-16" aria-labelledby="faq-heading"><h2 id="faq-heading" className="text-3xl sm:text-4xl font-bold">Good to know</h2><div className="mt-6 divide-y divide-[#d8c9b7] dark:divide-white/15">{faq.map((item) => <div key={item.question} className="py-5"><h3 className="text-lg font-bold">{item.question}</h3><p className="mt-2 max-w-3xl leading-relaxed">{item.answer}</p></div>)}</div></section>
 
-        <section className="rounded-3xl bg-[#f3ede4] dark:bg-[#171c27] p-8 sm:p-10" aria-labelledby="more-heading"><h2 id="more-heading" className="text-2xl sm:text-3xl font-bold">Read more and get in touch</h2><div className="mt-5 flex flex-wrap gap-x-7 gap-y-3 font-semibold"><Link href="/apps/large-print-crosswords/choosing-a-readable-crossword-app" className="underline underline-offset-4">Choosing a readable crossword app</Link><Link href="/apps/large-print-crosswords/offline-play-guide" className="underline underline-offset-4">Using the app offline</Link><Link href="/apps/large-print-crosswords/free-crossword-app-for-seniors" className="underline underline-offset-4">A free crossword app for seniors</Link><Link href={largePrintCrosswords.privacyUrl} className="underline underline-offset-4">App privacy policy</Link><a href={crosswordContactUrl('Large Print Crosswords question')} className="underline underline-offset-4">Email product support</a></div><p className="mt-5">Built and supported by Tendercraft. Email us with your tablet model if you need help checking compatibility.</p></section>
+        <section className="rounded-3xl bg-[#f3ede4] dark:bg-[#171c27] p-8 sm:p-10" aria-labelledby="more-heading"><h2 id="more-heading" className="text-2xl sm:text-3xl font-bold">Read more and get in touch</h2><div className="mt-5 flex flex-wrap gap-x-7 gap-y-3 font-semibold"><Link href="/apps/large-print-crosswords/choosing-a-readable-crossword-app" className="underline underline-offset-4">Choosing a readable crossword app</Link><Link href="/apps/large-print-crosswords/offline-play-guide" className="underline underline-offset-4">Using the app offline</Link><Link href="/apps/large-print-crosswords/crossword-app-for-seniors" className="underline underline-offset-4">A crossword app for seniors</Link><Link href={largePrintCrosswords.privacyUrl} className="underline underline-offset-4">App privacy policy</Link><a href={crosswordContactUrl('Large Print Crosswords question')} className="underline underline-offset-4">Email product support</a></div><p className="mt-5">Built and supported by Tendercraft. Email us with your tablet model if you need help checking compatibility.</p></section>
 
         <section className="rounded-3xl border border-[#d8c9b7] dark:border-white/10 p-8 sm:p-10 space-y-3">
           <h2 className="text-xl font-bold">Also from Tendercraft</h2>

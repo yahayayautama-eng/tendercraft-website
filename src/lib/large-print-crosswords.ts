@@ -11,11 +11,10 @@ export const largePrintCrosswords = {
   publishedAt: '2026-10-15',
   supportEmail: 'hello@tendercrafthq.com',
   privacyUrl: '/large-print-crosswords/privacy.html',
-  updatedAt: '2026-11-30',
-  /** Version 1.2.0 made the app free with one optional one-time unlock.
-   * Version 1.3.1 (live 2026-11-25) set 3 free puzzles per level and added Fire OS 7 tablets. */
-  unlockPriceUsd: '2.99',
-  freePerLevel: 3,
+  updatedAt: '2026-12-08',
+  /** Version 1.4.0 (submitted 2026-12-08) makes it a paid app again: one US price, all 150 puzzles open, no in-app purchase.
+   * Versions 1.2.0 to 1.3.2 were free with a one-time unlock. */
+  priceUsd: '2.99',
   /** Fire tablets selected in the Amazon console for version 1.3.1 (Fire OS 7 and 8). */
   supportedTablets: [
     'Fire 7 (2019)', 'Fire 7 (2022)',

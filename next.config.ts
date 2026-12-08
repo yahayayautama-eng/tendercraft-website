@@ -53,6 +53,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/apps/large-print-crosswords/free-crossword-app-for-seniors',
+        destination: '/apps/large-print-crosswords/crossword-app-for-seniors',
+        permanent: true,
+      },
+      {
         source: '/printables/:path*',
         destination: '/apps/visual-schedule-board',
         permanent: true,

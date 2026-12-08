@@ -38,7 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
     {
-      url: `${baseUrl}${largePrintCrosswords.path}/free-crossword-app-for-seniors`,
+      url: `${baseUrl}${largePrintCrosswords.path}/crossword-app-for-seniors`,
       lastModified: new Date(`${largePrintCrosswords.updatedAt}T00:00:00Z`),
       changeFrequency: 'monthly',
       priority: 0.6,
