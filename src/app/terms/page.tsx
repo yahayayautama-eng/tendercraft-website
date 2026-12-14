@@ -28,8 +28,8 @@ const sections: { title: string; body: React.ReactNode }[] = [
     title: '2. Apps bought through an app store',
     body: (
       <p>
-        Our Windows apps are sold through the Microsoft Store and our Fire tablet apps through the Amazon Appstore.
-        Payment, billing and refunds for those purchases are handled by that store under its own terms. If something is
+        Our Windows apps are sold through the Microsoft Store, and our Android and Fire tablet apps through Google Play,
+        the Amazon Appstore and Huawei AppGallery. Payment, billing and refunds for those purchases are handled by that store under its own terms. If something is
         wrong with an app, email us and we will help.
       </p>
     ),
@@ -38,7 +38,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
     title: '3. Template Delivery Kit and refunds',
     body: (
       <p>
-        Template Delivery Kit is sold directly, with payment processed by Lemon Squeezy as merchant of record. If it is
+        Template Delivery Kit is sold directly, with payment processed by Polar as merchant of record. If it is
         not right for you, email <a href={`mailto:${SUPPORT}`} className="text-blue-600 hover:underline font-mono">{SUPPORT}</a>{' '}
         within 14 days of purchase for a full refund.
       </p>
@@ -88,7 +88,7 @@ export default function TermsPage() {
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">
               Terms
             </h1>
-            <p className="text-sm text-zinc-500 font-mono">Last updated: November 15, 2026</p>
+            <p className="text-sm text-zinc-500 font-mono">Last updated: December 14, 2026</p>
           </div>
 
           <div className="space-y-8 text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
