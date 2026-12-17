@@ -26,7 +26,7 @@ const groups: { title: string; apps: { name: string; href: string; blurb: string
     title: 'Fire tablets',
     apps: [
       { name: recipeBox.name, href: recipeBox.path, blurb: 'Save and cook from your recipes offline, with a grocery list and keep-screen-on mode.' },
-      { name: visualScheduleBoard.name, href: visualScheduleBoard.path, blurb: 'Picture-based routines and first-then boards for children, families and classrooms.' },
+      { name: visualScheduleBoard.name, href: visualScheduleBoard.path, blurb: 'Picture-based routines and first-then boards for children, families and classrooms. On Google Play for Android phones and tablets, and on Fire tablets.' },
       { name: largePrintCrosswords.name, href: largePrintCrosswords.path, blurb: 'Easy-to-read crosswords with large letters that play fully offline.' },
     ],
   },

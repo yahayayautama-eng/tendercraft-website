@@ -7,18 +7,18 @@ import { getSiteUrl } from '@/lib/site';
 const baseUrl = getSiteUrl();
 const pageUrl = `${baseUrl}${visualScheduleBoard.path}`;
 const assets = `${visualScheduleBoard.path}`;
-const title = 'Visual Schedule Board – Picture Routine App for Kids (Fire Tablet)';
+const title = 'Visual Schedule Board – Picture Schedule App for Kids (Android & Fire)';
 const description =
-  'An offline picture-routine app for Amazon Fire tablets. Build morning and bedtime schedules from 74 pictures or your own photos. No ads, no accounts.';
+  `An offline visual schedule app for Android phones and tablets and Amazon Fire tablets. Build morning and bedtime routines from ${visualScheduleBoard.pictureCount} pictures or your own photos. No ads, no accounts.`;
 const definition =
-  'Visual Schedule Board is an offline picture-routine app for Amazon Fire tablets. Parents and teachers build step-by-step visual schedules, such as a morning or bedtime routine, from 74 built-in pictures or their own photos, and children follow them one step at a time.';
+  `Visual Schedule Board is an offline picture schedule app for Android phones and tablets and Amazon Fire tablets. Parents, teachers and therapists build step-by-step visual routines, such as a morning or bedtime routine, from ${visualScheduleBoard.pictureCount} built-in pictures or their own photos, and children follow them one step at a time. It is made for children who do better when they can see what comes next, including autistic and non-verbal children and kids with ADHD or speech delays.`;
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: 'Visual Schedule Board | Tendercraft',
+    title: 'Visual Schedule Board: picture schedule app for kids',
     description,
     url: pageUrl,
     type: 'website',
@@ -40,19 +40,23 @@ const screens = [
 
 const faq = [
   { question: 'What is Visual Schedule Board?', answer: definition },
-  { question: 'Does it work without internet?', answer: 'Yes. Routines, pictures and photos are stored on the tablet and the app works fully offline.' },
+  { question: 'Does it work without internet?', answer: 'Yes. Routines, pictures and photos are stored on the device and the app works fully offline.' },
   { question: 'Does it need an account, or show ads?', answer: 'No. There are no accounts, no ads and no analytics.' },
-  { question: 'Is there a subscription?', answer: `No. The app is free to start with ${visualScheduleBoard.freeChildren} child profile and ${visualScheduleBoard.freeRoutines} routines. A one-time unlock through Amazon adds more children and routines.` },
-  { question: 'Which devices does it run on?', answer: 'Compatible Amazon Fire tablets. It is not available for Kindle e-readers or for phones.' },
-  { question: 'Can I use my own photos?', answer: 'Yes. Any step can use a photo from the tablet camera or gallery instead of a built-in picture.' },
+  { question: 'Is there a subscription?', answer: `No. The app is free to start with ${visualScheduleBoard.freeChildren} child profile and ${visualScheduleBoard.freeRoutines} routines. A one-time in-app purchase adds more children and routines. Purchases on Google Play and the Amazon Appstore are separate.` },
+  { question: 'Which devices does it run on?', answer: 'Android phones and tablets through Google Play, and compatible Amazon Fire tablets through the Amazon Appstore. It is not available for iPhone, iPad or Kindle e-readers.' },
+  { question: 'Who is it for?', answer: 'Parents, carers, teachers and therapists of children who benefit from seeing a routine as pictures, including autistic and non-verbal children, kids with ADHD or speech and language delays, and toddlers learning a new routine.' },
+  { question: 'Can I use my own photos?', answer: 'Yes. Any step can use a photo from the device camera or gallery instead of a built-in picture.' },
   { question: 'Can children change the routines?', answer: 'Editing is behind a parent gate, a short multiplication question, so routines are changed by an adult.' },
   { question: 'Is it a medical or therapy app?', answer: 'No. It is a routine and organization tool that shows steps as pictures.' },
 ];
 
 export default function VisualScheduleBoardPage() {
-  const isAvailable = visualScheduleBoard.availability === 'available' && Boolean(visualScheduleBoard.amazonUrl);
-  const primaryUrl = isAvailable ? visualScheduleBoard.amazonUrl! : visualScheduleContactUrl();
-  const primaryLabel = isAvailable ? 'Get it on Amazon Appstore' : 'Ask about availability';
+  const isAvailable = visualScheduleBoard.availability === 'available' && Boolean(visualScheduleBoard.playUrl || visualScheduleBoard.amazonUrl);
+  const storeLinks = [
+    visualScheduleBoard.playUrl ? { url: visualScheduleBoard.playUrl, label: 'Get it on Google Play' } : null,
+    visualScheduleBoard.amazonUrl ? { url: visualScheduleBoard.amazonUrl, label: 'Get it on Amazon Appstore' } : null,
+  ].filter((l): l is { url: string; label: string } => l !== null);
+  const downloadUrls = storeLinks.map((l) => l.url);
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -61,13 +65,21 @@ export default function VisualScheduleBoardPage() {
         name: visualScheduleBoard.name,
         description: definition,
         url: pageUrl,
-        operatingSystem: 'Fire OS',
+        alternateName: 'Visual Schedule Board for Kids',
+        operatingSystem: 'Android, Fire OS',
         applicationCategory: 'LifestyleApplication',
+        applicationSubCategory: 'Visual schedule and routine app',
+        audience: { '@type': 'Audience', audienceType: 'Parents, teachers and therapists of autistic, non-verbal and special-needs children' },
+        isAccessibleForFree: true,
         image: `${baseUrl}${assets}/icon-512.png`,
         screenshot: screens.map((s) => `${baseUrl}${assets}/${s.file}.webp`),
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        offers: [
+          { '@type': 'Offer', name: 'Free download', price: '0', priceCurrency: 'USD' },
+          ...(visualScheduleBoard.playUrl ? [{ '@type': 'Offer', name: 'Full version, one-time in-app purchase on Google Play', price: visualScheduleBoard.unlockPriceUsd, priceCurrency: 'USD', url: visualScheduleBoard.playUrl }] : []),
+        ],
         publisher: { '@type': 'Organization', name: 'Tendercraft', url: baseUrl },
-        ...(isAvailable ? { downloadUrl: visualScheduleBoard.amazonUrl } : {}),
+        author: { '@type': 'Organization', name: 'Tendercraft', url: baseUrl },
+        ...(isAvailable ? { downloadUrl: downloadUrls, installUrl: downloadUrls[0], sameAs: downloadUrls } : {}),
       },
       {
         '@type': 'FAQPage',
@@ -91,12 +103,12 @@ export default function VisualScheduleBoardPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-8 py-14 sm:py-20 grid lg:grid-cols-[0.9fr_1.1fr] gap-10 items-center">
           <div>
             <p className="text-sm font-bold tracking-widest uppercase text-[#316342] dark:text-emerald-300">A picture-routine app by Tendercraft</p>
-            <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight">Visual Schedule Board: a picture routine app for kids on Fire tablets</h1>
+            <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight">Visual Schedule Board: a picture schedule app for kids on Android and Amazon Fire</h1>
             <p className="mt-5 text-lg leading-relaxed max-w-xl">{definition}</p>
             <p className="mt-4 text-base leading-relaxed max-w-xl">Free to start. One-time unlock, no subscription. No ads, no accounts.</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a href={primaryUrl} className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#316342] px-6 py-3 font-bold text-white hover:bg-[#244b31] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#316342]">{primaryLabel}</a>
-              <span className="font-semibold">{isAvailable ? 'Check the Appstore for compatibility with your tablet.' : 'Fire tablet release · email us for the latest status'}</span>
+              {isAvailable ? storeLinks.map((l, i) => <a key={l.url} href={l.url} className={i === 0 ? 'inline-flex min-h-12 items-center justify-center rounded-xl bg-[#316342] px-6 py-3 font-bold text-white hover:bg-[#244b31] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#316342]' : 'inline-flex min-h-12 items-center justify-center rounded-xl border-2 border-[#316342] px-6 py-3 font-bold text-[#316342] dark:border-emerald-300 dark:text-emerald-200 hover:bg-[#e2eee6] dark:hover:bg-white/10 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#316342]'}>{l.label}</a>) : <a href={visualScheduleContactUrl()} className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#316342] px-6 py-3 font-bold text-white hover:bg-[#244b31]">Ask about availability</a>}
+              <span className="font-semibold">{isAvailable ? 'Android phones and tablets, and Amazon Fire tablets.' : 'Email us for the latest status'}</span>
             </div>
           </div>
           <a href={`${assets}/home.webp`} className="block overflow-hidden rounded-2xl border-2 border-[#9db8a5] shadow-xl focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#316342]" aria-label="Open full-size home screen screenshot">
@@ -108,7 +120,7 @@ export default function VisualScheduleBoardPage() {
       <div className="max-w-6xl mx-auto px-4 sm:px-8">
         <section className="py-16 sm:py-20" aria-labelledby="what-heading">
           <h2 id="what-heading" className="text-3xl sm:text-4xl font-bold">What is a visual schedule?</h2>
-          <p className="mt-4 max-w-3xl text-lg leading-relaxed">A visual schedule shows the steps of a routine as pictures in order, so a child can see what happens now and what comes next instead of hearing a list of instructions. Families and classrooms use them for mornings, school days, bedtime and transitions. Visual Schedule Board puts that on a tablet.</p>
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed">A visual schedule shows the steps of a routine as pictures in order, so a child can see what happens now and what comes next instead of hearing a list of instructions. Families and classrooms use them for mornings, school days, bedtime and transitions. Visual Schedule Board puts that on a phone or tablet.</p>
         </section>
 
         <section className="pb-16" aria-labelledby="features-heading">
@@ -117,7 +129,7 @@ export default function VisualScheduleBoardPage() {
             {[
               ['Build routines from pictures', `Choose from ${visualScheduleBoard.pictureCount} built-in pictures or take a photo. Name each step and put the steps in order.`],
               ['One calm step at a time', 'A large card shows the current step. First / Then view shows just what to do now and what comes next. Tap a finished step to mark it done, tap again to undo.'],
-              ['Optional timers and read-aloud', 'Add a quiet countdown with no alarm sound to any step. Read-aloud uses a voice already installed on the tablet.'],
+              ['Optional timers and read-aloud', 'Add a quiet countdown with no alarm sound to any step. Read-aloud uses a voice already installed on the device.'],
               ['A profile per child', 'Each child gets their own routines. Routines reset every morning.'],
               ['Adult-only editing', 'A short multiplication question protects the parent area.'],
               ['Backup and restore', 'Export all routines and photos to one file and import it again later.'],
@@ -154,7 +166,7 @@ export default function VisualScheduleBoardPage() {
 
         <section className="pb-16" aria-labelledby="privacy-heading">
           <h2 id="privacy-heading" className="text-3xl sm:text-4xl font-bold">Private by design</h2>
-          <p className="mt-3 max-w-3xl text-lg leading-relaxed">No ads, no accounts and no analytics. Names, routines and photos stay on the tablet. Read the full <Link href={visualScheduleBoard.privacyUrl} className="underline underline-offset-4 font-semibold">privacy policy</Link>.</p>
+          <p className="mt-3 max-w-3xl text-lg leading-relaxed">No ads, no accounts and no analytics. Names, routines and photos stay on the device. Read the full <Link href={visualScheduleBoard.privacyUrl} className="underline underline-offset-4 font-semibold">privacy policy</Link>.</p>
         </section>
 
         <section className="pb-16" aria-labelledby="faq-heading"><h2 id="faq-heading" className="text-3xl sm:text-4xl font-bold">Questions and answers</h2><div className="mt-6 divide-y divide-[#c5d8cb] dark:divide-white/15">{faq.map((item) => <div key={item.question} className="py-5"><h3 className="text-lg font-bold">{item.question}</h3><p className="mt-2 max-w-3xl leading-relaxed">{item.answer}</p></div>)}</div></section>
