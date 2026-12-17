@@ -9,7 +9,7 @@ interface AppTile {
   href: string;
   name: string;
   blurb: string;
-  platform: 'Windows' | 'Fire tablet';
+  platform: 'Windows' | 'Fire tablet' | 'Android & Fire';
   icon: string;
   shot: string;
   accent: string;
@@ -61,7 +61,7 @@ const APPS: AppTile[] = [
     href: '/apps/visual-schedule-board',
     name: 'Visual Schedule Board',
     blurb: 'Picture routines and first-then boards for kids.',
-    platform: 'Fire tablet',
+    platform: 'Android & Fire',
     icon: '/apps/visual-schedule-board/icon-512.png',
     shot: '/apps/visual-schedule-board/home.webp',
     accent: '#3DF2C0',
