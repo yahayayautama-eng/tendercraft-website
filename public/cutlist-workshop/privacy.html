@@ -38,26 +38,31 @@
 </head>
 <body>
   <div class="card">
-    <span class="badge">100% OFFLINE · ZERO DATA COLLECTED</span>
+    <span class="badge">ON-DEVICE WORKSHOP DATA · NO ACCOUNTS · NO ADS</span>
     <h1>Privacy Policy — CutList Workshop</h1>
-    <p class="muted"><strong>Last updated:</strong> December 17, 2026</p>
+    <p class="muted"><strong>Last updated:</strong> December 21, 2026</p>
 
-    <p><strong>CutList Workshop</strong> ("the App") is built as a 100% offline utility for woodworking, cabinetry, and material fabrication. Your privacy is absolute: we do not collect, transmit, sell, or share any personal data.</p>
+    <p><strong>CutList Workshop</strong> ("the App"), published by Tendercraft Technologies Limited, is designed as an offline-first utility for woodworking, cabinetry, and material fabrication. We do not operate user accounts, remote project servers, advertising networks, or third-party tracking SDKs.</p>
 
-    <h2>1. Data We Collect</h2>
-    <p><strong>None.</strong> The App does not use analytics, crash-reporting SDKs, advertising networks, tracking pixels, user accounts, or remote servers. All projects, stock lists, parts, cut plans, and Offcut Vault entries remain strictly on your device.</p>
+    <h2>1. Your Workshop Data Stays on Your Device</h2>
+    <p>All projects, stock lists, parts, cut plans, Offcut Vault entries, and scanned cut-list photos are stored and processed locally on your device. We never receive, view, sell, or store your workshop data or photos on our servers. Temporary photos taken for cut-list scanning are deleted from the App's cache after text recognition completes.</p>
 
-    <h2>2. Permissions</h2>
-    <p>The App requests <strong>zero sensitive Android permissions</strong> (no camera, no location, no contacts, no microphone, no media gallery access, and no background services).</p>
+    <h2>2. Google SDK Diagnostics (Play Billing &amp; On-Device ML Kit)</h2>
+    <p>The App uses two official Google libraries that may automatically send limited technical diagnostics to Google:</p>
+    <ul>
+      <li><strong>Google Play Billing:</strong> Processes the optional one-time <em>Workshop Pro</em> purchase and purchase restoration. We do not receive your payment details. Your entitlement is cached locally using Android Keystore encryption (Google Tink) so Pro features continue working offline.</li>
+      <li><strong>Google ML Kit Text Recognition (On-Device):</strong> Powers the optional cut-list photo scanner. Photos and extracted text remain strictly on your device and are never uploaded. According to Google's ML Kit documentation, the library may send basic operational metrics to Google (such as device info, app info, a per-install identifier, and API performance/usage diagnostics).</li>
+    </ul>
+    <p>For details on how Google handles this technical telemetry, please refer to the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> and <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener">ML Kit Terms</a>.</p>
 
-    <h2>3. Backups &amp; PDF Exports</h2>
-    <p>When you choose to export a <code>.zip</code> backup or share a PDF cut plan, the App uses Android's standard Storage Access Framework (SAF) and system ShareSheet. You control where the file is saved or shared (for example, local storage, Google Drive, email, or a printer). We never have access to your exported files.</p>
+    <h2>3. Permissions</h2>
+    <p>The App requests <strong>no sensitive runtime Android permissions</strong> (no camera permission, no location, no contacts, no microphone, no gallery read permission, and no background services). Photo scanning delegates to your device's system Camera or Photo Picker via Android intents.</p>
 
-    <h2>4. In-App Purchases (Google Play Billing)</h2>
-    <p>The optional one-time <em>Workshop Pro — Lifetime</em> unlock is processed entirely by Google Play Billing. We do not collect or store your payment information. Your purchase entitlement is cached locally on your device using Android Keystore encryption (Google Tink) so Pro features continue working offline without an internet connection. For details on how Google handles billing data, please refer to the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
+    <h2>4. Backups &amp; PDF Exports</h2>
+    <p>When you choose to export a <code>.zip</code> backup or share a PDF cut plan, the App uses Android's standard Storage Access Framework (SAF) and system ShareSheet. You control where the file is saved or shared. We never have access to your exported files. Android Auto Backup and device-to-device data transfer are disabled in the App manifest so your local database is not silently copied to cloud storage.</p>
 
     <h2>5. Children's Privacy</h2>
-    <p>Because the App collects no personal data of any kind, it does not knowingly collect data from children under 13 (or the applicable age in your jurisdiction).</p>
+    <p>We do not knowingly collect personal information from children under 13 (or the applicable age in your jurisdiction).</p>
 
     <h2>6. Contact</h2>
     <p>If you have questions about this Privacy Policy, please contact the developer at: <a href="mailto:hello@tendercrafthq.com">hello@tendercrafthq.com</a>.</p>
