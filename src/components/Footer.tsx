@@ -18,6 +18,7 @@ const COLUMNS = [
     title: 'Studio & Mobile Apps',
     links: [
       { href: '/apps/vox-reader/huawei', label: 'Vox Reader for Huawei' },
+      { href: '/apps/cutlist-workshop', label: 'CutList Workshop' },
       { href: '/apps/recipe-box', label: 'Recipe Box' },
       { href: '/apps/visual-schedule-board', label: 'Visual Schedule Board' },
       { href: '/apps/large-print-crosswords', label: 'Crosswords' },

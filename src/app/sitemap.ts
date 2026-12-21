@@ -4,6 +4,7 @@ import { getPublicProjects } from '@/lib/projects';
 import { getSiteUrl } from '@/lib/site';
 import { largePrintCrosswords } from '@/lib/large-print-crosswords';
 import { visualScheduleBoard } from '@/lib/visual-schedule-board';
+import { cutlistWorkshop } from '@/lib/cutlist-workshop';
 import { recipeBox, recipeBoxGuides } from '@/lib/recipe-box';
 import { dominoesClassic } from '@/lib/dominoes-classic';
 import { voxHuawei, voxHuaweiGuides } from '@/lib/vox-huawei';
@@ -61,6 +62,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
+    {
+      url: `${baseUrl}${cutlistWorkshop.path}`,
+      lastModified: new Date(`${cutlistWorkshop.updatedAt}T00:00:00Z`),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
     {
       url: `${baseUrl}${visualScheduleBoard.path}`,
       lastModified: new Date(`${visualScheduleBoard.updatedAt}T00:00:00Z`),

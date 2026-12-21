@@ -9,7 +9,7 @@ interface AppTile {
   href: string;
   name: string;
   blurb: string;
-  platform: 'Windows' | 'Fire tablet' | 'Android & Fire';
+  platform: 'Windows' | 'Android' | 'Fire tablet' | 'Android & Fire';
   icon: string;
   shot: string;
   accent: string;
@@ -76,6 +76,16 @@ const APPS: AppTile[] = [
     shot: '/apps/large-print-crosswords/play-landscape.png',
     accent: '#7C5CFF',
     span: '',
+  },
+  {
+    href: '/apps/cutlist-workshop',
+    name: 'CutList Workshop',
+    blurb: 'Plan plywood and lumber cuts. Coming soon to Google Play.',
+    platform: 'Android',
+    icon: '/apps/cutlist-workshop/icon-512.png',
+    shot: '/apps/cutlist-workshop/tablet.webp',
+    accent: '#FF6B57',
+    span: 'md:col-span-3',
   },
 ];
 

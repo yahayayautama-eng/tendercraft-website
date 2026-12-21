@@ -4,6 +4,7 @@ import { SectionWrapper } from '@/components/SectionWrapper';
 import { getSiteUrl } from '@/lib/site';
 import { WINDOWS_APPS } from '@/lib/windows-apps';
 import { recipeBox } from '@/lib/recipe-box';
+import { cutlistWorkshop } from '@/lib/cutlist-workshop';
 import { visualScheduleBoard } from '@/lib/visual-schedule-board';
 import { largePrintCrosswords } from '@/lib/large-print-crosswords';
 import { dominoesClassic } from '@/lib/dominoes-classic';
@@ -13,7 +14,7 @@ const siteUrl = getSiteUrl();
 export const metadata = {
   title: 'Apps',
   description:
-    'Every Tendercraft app in one place: private Windows apps, Fire tablet apps for cooking, routines and crosswords, offline games and reading apps for Huawei phones, and Template Delivery Kit for Chrome.',
+    'Every Tendercraft app in one place: private Windows apps, a cut list optimizer for Android, Fire tablet apps for cooking, routines and crosswords, offline games and reading apps for Huawei phones, and Template Delivery Kit for Chrome.',
   alternates: { canonical: `${siteUrl}/apps` },
 };
 
@@ -21,6 +22,12 @@ const groups: { title: string; apps: { name: string; href: string; blurb: string
   {
     title: 'Windows',
     apps: WINDOWS_APPS.map((a) => ({ name: a.name, href: `/apps/${a.id}`, blurb: a.tagline })),
+  },
+  {
+    title: 'Android',
+    apps: [
+      { name: cutlistWorkshop.name, href: cutlistWorkshop.path, blurb: 'Cut list optimizer for plywood sheets, lumber, pipe and profiles. Coming soon to Google Play.' },
+    ],
   },
   {
     title: 'Fire tablets',
@@ -55,7 +62,7 @@ export default function AppsPage() {
         <div className="space-y-4 pb-10 border-b border-black/[0.08] dark:border-white/[0.08]">
           <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">Apps</h1>
           <p className="max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
-            Small apps that do one job well, for Windows, Fire tablets, Huawei phones and Chrome.
+            Small apps that do one job well, for Windows, Android, Fire tablets, Huawei phones and Chrome.
           </p>
         </div>
 
