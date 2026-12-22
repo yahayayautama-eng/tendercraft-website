@@ -19,6 +19,7 @@ const COLUMNS = [
     links: [
       { href: '/apps/vox-reader/huawei', label: 'Vox Reader for Huawei' },
       { href: '/apps/cutlist-workshop', label: 'CutList Workshop' },
+      { href: '/apps/quietscribe', label: 'QuietScribe' },
       { href: '/apps/recipe-box', label: 'Recipe Box' },
       { href: '/apps/visual-schedule-board', label: 'Visual Schedule Board' },
       { href: '/apps/large-print-crosswords', label: 'Crosswords' },

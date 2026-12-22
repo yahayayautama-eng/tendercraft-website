@@ -80,7 +80,7 @@ const APPS: AppTile[] = [
   {
     href: '/apps/cutlist-workshop',
     name: 'CutList Workshop',
-    blurb: 'Plan plywood and lumber cuts. Coming soon to Google Play.',
+    blurb: 'Plan plywood and lumber cuts. Now on Google Play.',
     platform: 'Android',
     icon: '/apps/cutlist-workshop/icon-512.png',
     shot: '/apps/cutlist-workshop/tablet.webp',
