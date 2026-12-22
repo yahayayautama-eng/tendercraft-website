@@ -38,6 +38,11 @@ const screens = [
 
 const faq = [
   { question: 'What is CutList Workshop?', answer: definition },
+  { question: 'Where can I download CutList Workshop?', answer: 'CutList Workshop is free to download on Google Play for Android phones and tablets. Search for CutList Workshop, or use the Google Play button on this page.' },
+  { question: 'How do I make a cut list for plywood?', answer: 'List every part with its finished width, length and quantity, mark which edges get edge banding and whether the grain direction matters, then enter your sheet size (for example 4 x 8 feet or 2440 x 1220 mm) and your saw blade kerf. CutList Workshop lays the parts out on as few sheets as it can and shows the cutting diagram, the waste and the number of sheets to buy.' },
+  { question: 'What is saw kerf, and why does it matter?', answer: 'Kerf is the width of material the saw blade removes in each cut, often about 3 mm (1/8 inch). If a plan ignores it, parts come out short or the last part does not fit on the sheet. CutList Workshop leaves a kerf gap between parts, so the plan matches what your saw really cuts.' },
+  { question: 'How does it handle edge banding?', answer: 'Mark the edges that get banding and set the band thickness. The app subtracts that thickness from the cut size, so the part reaches its finished size once the banding is on.' },
+  { question: 'Can it plan cuts for lumber, pipe or aluminium profiles?', answer: 'Yes. Linear (1D) mode plans lengths along bars of lumber, steel tube, pipe and aluminium or uPVC window profiles, with kerf, and shows how many bars to buy.' },
   { question: 'Does it work without internet?', answer: 'Yes. Planning, photo scanning, Workshop Mode and PDF export run on the device. Buying or restoring Workshop Pro needs a connection to Google Play.' },
   { question: 'Does it use feet and inches or millimetres?', answer: 'Both. You can work in fractional inches, feet and inches, decimal inches, mm or cm. Fractions go down to 1/32 inch.' },
   { question: 'Can I cut the plan on a table saw?', answer: 'Yes. Table saw modes limit the layout to rip-then-crosscut stages, so each cut runs edge to edge. There is also a panel saw mode.' },

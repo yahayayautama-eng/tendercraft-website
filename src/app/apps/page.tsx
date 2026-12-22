@@ -5,6 +5,7 @@ import { getSiteUrl } from '@/lib/site';
 import { WINDOWS_APPS } from '@/lib/windows-apps';
 import { recipeBox } from '@/lib/recipe-box';
 import { cutlistWorkshop } from '@/lib/cutlist-workshop';
+import { quietScribe } from '@/lib/quietscribe';
 import { visualScheduleBoard } from '@/lib/visual-schedule-board';
 import { largePrintCrosswords } from '@/lib/large-print-crosswords';
 import { dominoesClassic } from '@/lib/dominoes-classic';
@@ -14,7 +15,7 @@ const siteUrl = getSiteUrl();
 export const metadata = {
   title: 'Apps',
   description:
-    'Every Tendercraft app in one place: private Windows apps, a cut list optimizer for Android, Fire tablet apps for cooking, routines and crosswords, offline games and reading apps for Huawei phones, and Template Delivery Kit for Chrome.',
+    'Every Tendercraft app in one place: private Windows apps, a cut list optimizer and an offline transcriber for Android, Fire tablet apps for cooking, routines and crosswords, offline games and reading apps for Huawei phones, and Template Delivery Kit for Chrome.',
   alternates: { canonical: `${siteUrl}/apps` },
 };
 
@@ -26,7 +27,8 @@ const groups: { title: string; apps: { name: string; href: string; blurb: string
   {
     title: 'Android',
     apps: [
-      { name: cutlistWorkshop.name, href: cutlistWorkshop.path, blurb: 'Cut list optimizer for plywood sheets, lumber, pipe and profiles. Coming soon to Google Play.' },
+      { name: cutlistWorkshop.name, href: cutlistWorkshop.path, blurb: 'Cut list optimizer for plywood sheets, lumber, pipe and profiles. On Google Play.' },
+      { name: quietScribe.name, href: quietScribe.path, blurb: 'Offline transcription: turn recordings, lectures and WhatsApp voice notes into text on the phone. On Google Play.' },
     ],
   },
   {

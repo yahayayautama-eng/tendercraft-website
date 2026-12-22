@@ -2,8 +2,8 @@
 export const cutlistWorkshop = {
   name: 'CutList Workshop',
   path: '/apps/cutlist-workshop',
-  availability: 'coming-soon' as 'coming-soon' | 'available',
-  playUrl: null as string | null,
+  availability: 'available' as 'coming-soon' | 'available',
+  playUrl: 'https://play.google.com/store/apps/details?id=com.tendercraft.cutlist' as string | null,
   /** YouTube video id of the promo video, once uploaded. */
   youtubeId: null as string | null,
   unlockPriceUsd: '14.99',

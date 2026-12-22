@@ -5,6 +5,7 @@ import { getSiteUrl } from '@/lib/site';
 import { largePrintCrosswords } from '@/lib/large-print-crosswords';
 import { visualScheduleBoard } from '@/lib/visual-schedule-board';
 import { cutlistWorkshop } from '@/lib/cutlist-workshop';
+import { quietScribe } from '@/lib/quietscribe';
 import { recipeBox, recipeBoxGuides } from '@/lib/recipe-box';
 import { dominoesClassic } from '@/lib/dominoes-classic';
 import { voxHuawei, voxHuaweiGuides } from '@/lib/vox-huawei';
@@ -69,6 +70,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}${quietScribe.path}`,
+      lastModified: new Date(`${quietScribe.updatedAt}T00:00:00Z`),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}${visualScheduleBoard.path}`,
       lastModified: new Date(`${visualScheduleBoard.updatedAt}T00:00:00Z`),
       changeFrequency: 'monthly',
@@ -82,7 +89,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     {
       url: `${baseUrl}/apps`,
-      lastModified: new Date('2026-11-30T00:00:00Z'),
+      lastModified: new Date('2026-12-22T00:00:00Z'),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
