@@ -31,6 +31,12 @@ const nextConfig: NextConfig = {
         destination: 'https://tendercrafthq.com/:path*',
         permanent: true,
       },
+      // The printables link in the TikTok bio and Gumroad store opens the Tenderprints page
+      {
+        source: '/printables',
+        destination: 'https://tendercraft-bio.vercel.app',
+        permanent: false,
+      },
       // Old /printables URLs Google still requests (404 in Search Console)
       {
         source: '/printables/bedtime-routine-cards',
