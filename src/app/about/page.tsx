@@ -167,7 +167,7 @@ export default function AboutPage() {
 
             {/* Direct Connect Actions & Links (All >= 44x44px touch targets) */}
             <div className="pt-6 border-t border-black/[0.06] dark:border-white/[0.08] flex flex-wrap items-center gap-3">
-              <MotionEmailBadge email="yyautama@tendercrafthq.com" size="md" />
+              <MotionEmailBadge email="hello@tendercrafthq.com" size="md" />
 
               <a
                 href="https://github.com/yahayayautama-eng"
@@ -219,11 +219,11 @@ export default function AboutPage() {
               </div>
               <div>
                 <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">Registration</dt>
-                <dd className="mt-1.5 text-zinc-900 dark:text-zinc-100 font-semibold">RC 10003239, Corporate Affairs Commission</dd>
+                <dd className="mt-1.5 text-zinc-900 dark:text-zinc-100 font-semibold">RC 10003239</dd>
               </div>
               <div>
                 <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">Incorporated</dt>
-                <dd className="mt-1.5 text-zinc-900 dark:text-zinc-100 font-semibold">11 November 2026, Abuja, Nigeria</dd>
+                <dd className="mt-1.5 text-zinc-900 dark:text-zinc-100 font-semibold">11 November 2026</dd>
               </div>
             </dl>
           </div>

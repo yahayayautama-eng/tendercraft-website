@@ -143,8 +143,8 @@ assert(
   'ContactForm component NOT embedded in Contact page'
 );
 assert(
-  contactContent.includes('hello@tendercrafthq.com') && contactContent.includes('yyautama@tendercrafthq.com'),
-  'Both direct emails (hello@ and yyautama@) retained on contact page',
+  contactContent.includes('hello@tendercrafthq.com'),
+  'Direct email (hello@) present on contact page',
   'Direct email links missing on contact page'
 );
 

@@ -265,7 +265,6 @@ export function ClosingCta() {
 
               <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <MotionEmailBadge email="hello@tendercrafthq.com" variant="dark" size="md" />
-                <MotionEmailBadge email="yyautama@tendercrafthq.com" variant="dark" size="md" />
               </div>
             </div>
           </div>

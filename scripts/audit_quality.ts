@@ -161,9 +161,6 @@ async function auditRoute(route: string): Promise<AuditResult> {
       if (!html.includes('hello@tendercrafthq.com')) {
         errors.push('Expected hello@tendercrafthq.com contact address');
       }
-      if (route === '/contact' && !html.includes('yyautama@tendercrafthq.com')) {
-        errors.push('Expected yyautama@tendercrafthq.com founder contact address on /contact');
-      }
     }
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err);
