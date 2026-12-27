@@ -100,7 +100,7 @@ function LoginForm() {
               type="email"
               required
               autoComplete="email"
-              placeholder="yyautama@tendercrafthq.com"
+              placeholder="you@tendercrafthq.com"
               className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-black/[0.1] dark:border-white/[0.15] bg-zinc-50 dark:bg-ink-3 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all"
             />
             <Mail className="w-4 h-4 text-zinc-400 absolute left-3.5 top-3.5" />

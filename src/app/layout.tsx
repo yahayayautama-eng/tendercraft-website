@@ -36,13 +36,8 @@ const jsonLd = {
   foundingDate: "2026-11-11",
   identifier: {
     "@type": "PropertyValue",
-    propertyID: "CAC RC Number",
+    propertyID: "RC Number",
     value: "10003239",
-  },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Abuja",
-    addressCountry: "NG",
   },
   url: siteUrl,
   logo: `${siteUrl}/brand/tendercraft-logo-light.svg`,
@@ -54,7 +49,6 @@ const jsonLd = {
     "@type": "Person",
     name: "Yahaya Yautama",
     jobTitle: "Lead Engineer",
-    email: "yyautama@tendercrafthq.com",
   },
   sameAs: [
     "https://www.linkedin.com/company/tendercrafthq/",

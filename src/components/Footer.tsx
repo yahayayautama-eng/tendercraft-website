@@ -107,18 +107,6 @@ export function Footer() {
                 <span className="block text-[11px] text-zinc-400 uppercase font-mono mb-1.5">General Enquiries</span>
                 <MotionEmailBadge email="hello@tendercrafthq.com" size="sm" />
               </div>
-              <div>
-                <span className="block text-[11px] text-zinc-400 uppercase font-mono mb-1.5">Lead Engineer</span>
-                <MotionEmailBadge email="yyautama@tendercrafthq.com" size="sm" />
-              </div>
-              <div>
-                <span className="block text-[11px] text-zinc-400 uppercase font-mono mb-1.5">Registered Office</span>
-                <address className="not-italic text-zinc-300 leading-relaxed">
-                  Lot 12 Flat 2, Belham Estate,
-                  <br />
-                  Karsana, FCT, Nigeria
-                </address>
-              </div>
             </div>
           </div>
         </div>
@@ -131,7 +119,7 @@ export function Footer() {
         </div>
 
         <div className="relative border-t border-white/[0.06] py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400">
-          <p>© {currentYear} Tendercraft Technologies Limited. RC 10003239. Registered in Nigeria.</p>
+          <p>© {currentYear} Tendercraft Technologies Limited. RC 10003239.</p>
           <p className="flex items-center gap-4">
             <span>
               Built with <span className="font-display italic text-zinc-300 text-sm">precision</span> &amp; restraint.

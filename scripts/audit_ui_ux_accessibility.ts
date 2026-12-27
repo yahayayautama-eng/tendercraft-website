@@ -153,8 +153,8 @@ assert(
   'Founder LinkedIn link missing'
 );
 assert(
-  aboutContent.includes('yyautama@tendercrafthq.com'),
-  'Founder direct email present with min-h-[44px] touch target',
+  aboutContent.includes('hello@tendercrafthq.com'),
+  'Direct email present with min-h-[44px] touch target',
   'Founder email link missing'
 );
 
