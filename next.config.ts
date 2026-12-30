@@ -31,28 +31,47 @@ const nextConfig: NextConfig = {
         destination: 'https://tendercrafthq.com/:path*',
         permanent: true,
       },
+      // "Compare all kits and the $27 bundle" on the Tenderprints page points back at
+      // /printables, so visitors coming from that page go to the bundle instead
+      {
+        source: '/printables',
+        has: [{ type: 'header', key: 'referer', value: 'https://tendercraft-bio\\.vercel\\.app.*' }],
+        destination: 'https://pixelgrit.gumroad.com/l/dpetsq',
+        permanent: false,
+      },
       // The printables link in the TikTok bio and Gumroad store opens the Tenderprints page
       {
         source: '/printables',
         destination: 'https://tendercraft-bio.vercel.app',
         permanent: false,
       },
-      // Old /printables URLs Google still requests (404 in Search Console)
+      // Buttons on the Tenderprints page: the free board PDF, and each kit on Gumroad
       {
-        source: '/printables/bedtime-routine-cards',
-        destination: '/apps/visual-schedule-board/bedtime-routine-pictures',
-        permanent: true,
+        source: '/printables/first-then-board',
+        destination: 'https://tendercraft-bio.vercel.app/starter-kit.pdf',
+        permanent: false,
       },
       {
         source: '/printables/morning-routine-cards',
-        destination: '/apps/visual-schedule-board/printable-morning-routine-chart',
-        permanent: true,
+        destination: 'https://pixelgrit.gumroad.com/l/morning-first-then',
+        permanent: false,
       },
       {
-        source: '/printables/first-then-board',
-        destination: '/apps/visual-schedule-board/first-then-board-guide',
-        permanent: true,
+        source: '/printables/bedtime-routine-cards',
+        destination: 'https://pixelgrit.gumroad.com/l/bedtime-first-then',
+        permanent: false,
       },
+      {
+        source: '/printables/dentist-visit-story',
+        destination: 'https://pixelgrit.gumroad.com/l/dentist-social-story',
+        permanent: false,
+      },
+      {
+        source: '/printables/haircut-story',
+        destination: 'https://pixelgrit.gumroad.com/l/haircut-social-story',
+        permanent: false,
+      },
+      // Old /printables URLs Google still requests (404 in Search Console)
       {
         source: '/printables/downloads/:file*',
         destination: '/apps/visual-schedule-board/first-then-board-guide',
